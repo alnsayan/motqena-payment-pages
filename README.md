@@ -2,15 +2,14 @@
 
 Static landing pages for the Motqena app (plain HTML and CSS, no build step).
 After a customer pays through MyFatoorah, the gateway redirects to one of these
-URLs and the app catches it in a WebView. The pages are a neutral fallback only:
-they never say the payment succeeded or failed. The app reads the real status
-from the backend.
+URLs and the app catches it in a WebView. The app still reads the final status from the backend.
 
 ## URLs
 
-- Success redirect: `<site>/payments/success/`
-- Failed redirect: `<site>/payments/failed/`
-- Root: `<site>/` (same neutral page)
+- Success (CallBackUrl): `<site>/payments/success/` — says the payment succeeded
+- Failed (ErrorUrl): `<site>/payments/failed/` — says the payment failed
+- Pending: `<site>/payments/pending/` — "confirming your payment", for a status that is not final yet
+- Root: `<site>/` — same as pending
 
 Example: https://alnsayan.github.io/motqena-payment-pages/payments/success/
 
